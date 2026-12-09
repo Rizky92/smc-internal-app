@@ -482,6 +482,7 @@ class Menu
                     'rekam-medis.laporan-statistik.read',
                     'rekam-medis.laporan-demografi.read',
                     'rekam-medis.status-data-pasien.read',
+                    'rekam-medis.master-patient-index.read',
                 ]),
                 'items' => [
                     [
@@ -501,6 +502,12 @@ class Menu
                         'icon'              => 'fas fa-file-alt',
                         'url'               => route('admin.rekam-medis.status-data-pasien'),
                         'hasAnyPermissions' => $user->can('rekam-medis.status-data-pasien.read'),
+                    ],
+                    [
+                        'name'              => 'Master Patient Index',
+                        'icon'              => 'fas fa-user-check',
+                        'url'               => route('admin.rekam-medis.master-patient-index'),
+                        'hasAnyPermissions' => $user->can('rekam-medis.master-patient-index.read'),
                     ],
                 ],
             ],

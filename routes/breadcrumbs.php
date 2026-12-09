@@ -327,6 +327,11 @@ Breadcrumbs::for('admin.rekam-medis.status-data-pasien', function (Trail $trail)
     $trail->push('Status Data Pasien', route('admin.rekam-medis.status-data-pasien'));
 });
 
+Breadcrumbs::for('admin.rekam-medis.master-patient-index', function (Trail $trail): void {
+    $trail->parent('admin.rekam-medis');
+    $trail->push('Master Patient Index', route('admin.rekam-medis.master-patient-index'));
+});
+
 Breadcrumbs::for('admin.marketing', function (Trail $trail): void {
     $trail->parent('admin.dashboard');
     $trail->push('Marketing');

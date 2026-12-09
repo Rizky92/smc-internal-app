@@ -103,6 +103,8 @@ class PermissionSeeder extends Seeder
         Permission::create(['name' => 'rekam-medis.laporan-statistik.read']);
         Permission::create(['name' => 'rekam-medis.laporan-demografi.read']);
         Permission::create(['name' => 'rekam-medis.status-data-pasien.read']);
+        Permission::create(['name' => 'rekam-medis.master-patient-index.read']);
+        Permission::create(['name' => 'rekam-medis.master-patient-index.create']);
 
         Permission::create(['name' => 'marketing.summary-billing-mcu.read']);
         Permission::create(['name' => 'marketing.penggunaan-alkes.read']);

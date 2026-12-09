@@ -359,6 +359,10 @@ Route::prefix('admin')
                 Route::get('status-data-pasien', RekamMedis\StatusDataPasien::class)
                     ->name('status-data-pasien')
                     ->middleware('can:rekam-medis.status-data-pasien.read');
+
+                Route::get('master-patient-index', RekamMedis\MasterPatientIndex::class)
+                    ->name('master-patient-index')
+                    ->middleware('can:rekam-medis.master-patient-index.read');
             });
 
         Route::prefix('marketing')
