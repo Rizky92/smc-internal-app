@@ -74,7 +74,7 @@ class ResepObat extends Model
     }
 
     /**
-     * Resep BPJS tervalidasi yang belum memiliki SJP Apotek (no_sjp), per obat.
+     * Resep BPJS tervalidasi yang belum memiliki SJP Apotek (no_sjp), per resep.
      *
      * Status dihitung per SEP: selama bridging_apotek_bpjs tidak memiliki baris
      * untuk no_sep tersebut, resep dianggap belum terbridging.
@@ -100,14 +100,23 @@ class ResepObat extends Model
             'bridging_sep.no_kartu',
         ]);
 
+        $this->addRawColumns([
+            'detail_obat'       => DB::raw("group_concat(concat(detail_pemberian_obat.kode_brng, ' - ', databarang.nama_brng, ' (', detail_pemberian_obat.jml + 0, ')') order by databarang.nama_brng, detail_pemberian_obat.kode_brng separator '\n')"),
+            'total_harga_resep' => DB::raw('sum(detail_pemberian_obat.total)'),
+            'waktu_validasi'    => DB::raw("concat(resep_obat.tgl_perawatan, ' ', resep_obat.jam)"),
+        ]);
+
         $sqlSelect = <<<'SQL'
             resep_obat.no_resep no_resep,
             concat(resep_obat.tgl_perawatan, ' ', resep_obat.jam) waktu_validasi,
             pasien.nm_pasien nama_pasien,
             poliklinik.nm_poli nm_poli,
-            detail_pemberian_obat.kode_brng kode_obat,
-            databarang.nama_brng nama_obat,
-            detail_pemberian_obat.total harga_obat,
+            group_concat(
+                concat(detail_pemberian_obat.kode_brng, ' - ', databarang.nama_brng, ' (', detail_pemberian_obat.jml + 0, ')')
+                order by databarang.nama_brng, detail_pemberian_obat.kode_brng
+                separator '\n'
+            ) detail_obat,
+            sum(detail_pemberian_obat.total) total_harga_resep,
             bridging_sep.no_sep no_sep,
             bridging_sep.nomr no_rm,
             bridging_sep.no_kartu no_kartu
@@ -115,7 +124,7 @@ class ResepObat extends Model
 
         return $query
             ->selectRaw($sqlSelect)
-            ->withCasts(['harga_obat' => 'float'])
+            ->withCasts(['total_harga_resep' => 'float'])
             ->join('bridging_sep', 'bridging_sep.no_rawat', '=', 'resep_obat.no_rawat')
             ->join('reg_periksa', 'reg_periksa.no_rawat', '=', 'bridging_sep.no_rawat')
             ->leftJoin('pasien', 'pasien.no_rkm_medis', '=', 'reg_periksa.no_rkm_medis')
@@ -136,10 +145,20 @@ class ResepObat extends Model
             ->where('resep_obat.status', 'ralan')
             ->where('bridging_sep.jnspelayanan', '2')
             ->whereNotIn('reg_periksa.kd_poli', ['IGDK', 'U0026'])
+            ->groupBy([
+                'resep_obat.no_resep',
+                'resep_obat.no_rawat',
+                'resep_obat.tgl_perawatan',
+                'resep_obat.jam',
+                'bridging_sep.no_sep',
+                'bridging_sep.nomr',
+                'bridging_sep.no_kartu',
+                'pasien.nm_pasien',
+                'poliklinik.nm_poli',
+            ])
             ->orderByDesc('resep_obat.tgl_perawatan')
             ->orderByDesc('resep_obat.jam')
-            ->orderBy('resep_obat.no_resep')
-            ->orderBy('databarang.nama_brng');
+            ->orderBy('resep_obat.no_resep');
     }
 
     public function scopeKunjunganResep(Builder $query, string $jenisResep = 'umum', string $tglAwal = '', string $tglAkhir = '', string $shift = 'Pagi'): Builder

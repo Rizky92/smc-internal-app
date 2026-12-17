@@ -71,16 +71,15 @@ class ResepBpjsBelumTerbridging extends Component
                 ->search($this->cari)
                 ->cursor()
                 ->map(fn (ResepObat $model): array => [
-                    'No. Resep'     => $model->no_resep,
-                    'No. SEP'       => $model->no_sep,
-                    'No. RM'        => $model->no_rm,
-                    'No. Kartu'     => $model->no_kartu,
-                    'Nama Pasien'   => $model->nama_pasien,
-                    'Poliklinik'    => $model->nm_poli,
-                    'Kode Obat'     => $model->kode_obat,
-                    'Nama Obat'     => $model->nama_obat,
-                    'Harga Obat'    => $model->harga_obat,
-                    'Tgl. Validasi' => $model->waktu_validasi,
+                    'No. Resep'         => $model->no_resep,
+                    'No. SEP'           => $model->no_sep,
+                    'No. RM'            => $model->no_rm,
+                    'No. Kartu'         => $model->no_kartu,
+                    'Nama Pasien'       => $model->nama_pasien,
+                    'Poliklinik'        => $model->nm_poli,
+                    'Detail Obat'       => $model->detail_obat,
+                    'Total Harga Resep' => $model->total_harga_resep,
+                    'Tgl. Validasi'     => $model->waktu_validasi,
                 ]),
         ];
     }
@@ -94,9 +93,8 @@ class ResepBpjsBelumTerbridging extends Component
             'No. Kartu',
             'Nama Pasien',
             'Poliklinik',
-            'Kode Obat',
-            'Nama Obat',
-            'Harga Obat',
+            'Detail Obat',
+            'Total Harga Resep',
             'Tgl. Validasi',
         ];
     }
