@@ -24,7 +24,14 @@
                             <x-table.td>{{ $item->no_kartu }}</x-table.td>
                             <x-table.td>{{ $item->nama_pasien }}</x-table.td>
                             <x-table.td>{{ $item->nm_poli }}</x-table.td>
-                            <x-table.td style="white-space: pre-line">{{ $item->detail_obat }}</x-table.td>
+                            <x-table.td>
+                                @foreach (str((string) $item->detail_obat)->split('/\r?\n/')->filter() as $obat)
+                                    {{ $obat }}
+                                    @if (! $loop->last)
+                                        <br />
+                                    @endif
+                                @endforeach
+                            </x-table.td>
                             <x-table.td-money :value="$item->total_harga_resep" />
                             <x-table.td>{{ $item->waktu_validasi }}</x-table.td>
                         </x-table.tr>
